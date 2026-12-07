@@ -1,0 +1,15 @@
+{
+  "name": "campus-nav",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sensor-based indoor campus navigation (PDR) demo",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix backend run setup && npm --prefix mobile install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:mobile": "npm --prefix mobile start",
+    "test": "npm --prefix backend test && npm --prefix mobile test"
+  }
+}

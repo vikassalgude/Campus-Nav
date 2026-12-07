@@ -1,0 +1,67 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Building {
+  id         String   @id @default(uuid())
+  name       String
+  isDemoData Boolean  @default(false)
+  floors     Floor[]
+}
+
+model Floor {
+  id           String   @id @default(uuid())
+  buildingId   String
+  building     Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  level        Int
+  originNote   String?
+  widthMeters  Float
+  heightMeters Float
+  isDemoData   Boolean  @default(false)
+  nodes        Node[]
+  edges        Edge[]
+  rooms        Room[]
+}
+
+model Room {
+  id         String  @id @default(uuid())
+  floorId    String
+  floor      Floor   @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  name       String
+  x          Float
+  y          Float
+  width      Float
+  height     Float
+  isDemoData Boolean @default(false)
+}
+
+model Node {
+  id         String  @id @default(uuid())
+  floorId    String
+  floor      Floor   @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  label      String
+  type       String
+  x          Float
+  y          Float
+  isDemoData Boolean @default(false)
+  edgesFrom  Edge[]  @relation("EdgeFrom")
+  edgesTo    Edge[]  @relation("EdgeTo")
+}
+
+model Edge {
+  id                   String  @id @default(uuid())
+  floorId              String
+  floor                Floor   @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  fromNodeId           String
+  toNodeId             String
+  fromNode             Node    @relation("EdgeFrom", fields: [fromNodeId], references: [id], onDelete: Cascade)
+  toNode               Node    @relation("EdgeTo", fields: [toNodeId], references: [id], onDelete: Cascade)
+  weightMeters         Float
+  wheelchairAccessible Boolean @default(true)
+  isDemoData           Boolean @default(false)
+}
